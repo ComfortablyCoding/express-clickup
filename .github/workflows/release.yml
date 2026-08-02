@@ -1,7 +1,7 @@
 # Runs the full check suite and publishes to NPM (with provenance) on release.
 # See: https://docs.github.com/actions/publishing-packages/publishing-nodejs-packages
 
-name: Publish to NPM
+name: Release
 
 on:
   release:
@@ -33,10 +33,13 @@ jobs:
       - name: Lint
         run: pnpm run lint
 
+      - name: Check formatting
+        run: pnpm run format:check
+
       - name: Typecheck
         run: pnpm run typecheck
 
-      - name: Test
+      - name: Test (Express 4 & 5)
         run: pnpm test
 
       - name: Build
